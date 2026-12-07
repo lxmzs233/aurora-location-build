@@ -42,7 +42,7 @@ jobs:
           ipa="$RUNNER_TEMP/Aurora-Location-235c865.ipa"
           plutil -lint "$app/Info.plist"
           executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Info.plist")
-          xcrun lipo -verify_arch arm64 "$app/$executable"
+          xcrun lipo "$app/$executable" -verify_arch arm64
           mkdir -p "$RUNNER_TEMP/package/Payload"
           ditto "$app" "$RUNNER_TEMP/package/Payload/AuroraLocation.app"
           ditto -c -k --norsrc --keepParent "$RUNNER_TEMP/package/Payload" "$ipa"
