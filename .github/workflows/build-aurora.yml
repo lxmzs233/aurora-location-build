@@ -2,13 +2,21 @@ name: Build Aurora Location for iPhone
 
 on:
   workflow_dispatch:
+    inputs:
+      mac:
+        description: macOS build environment
+        type: choice
+        default: macos-26
+        options:
+          - macos-26
+          - macos-26-intel
 
 permissions:
   contents: read
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: ${{ inputs.mac }}
     timeout-minutes: 25
     steps:
       - name: Check out the Shadowrocket version
